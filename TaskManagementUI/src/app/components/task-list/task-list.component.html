@@ -1,0 +1,95 @@
+<section class="board">
+  <div class="board-header">
+    <div>
+      <p class="caption">Overview</p>
+      <h2>Task Board</h2>
+    </div>
+    <a routerLink="/create" class="btn btn-primary">Create Task</a>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <p>Total</p>
+      <h3>{{ totalTasks }}</h3>
+    </article>
+    <article class="stat-card success">
+      <p>Completed</p>
+      <h3>{{ completedTasks }}</h3>
+    </article>
+    <article class="stat-card warning">
+      <p>Pending</p>
+      <h3>{{ pendingTasks }}</h3>
+    </article>
+    <article class="stat-card info">
+      <p>Progress</p>
+      <h3>{{ completionRate }}%</h3>
+    </article>
+  </div>
+
+  <div class="control-strip" *ngIf="!loading && !error && tasks.length > 0">
+    <div class="search-wrap">
+      <label for="searchInput" class="form-label">Search</label>
+      <input
+        id="searchInput"
+        type="text"
+        class="form-control"
+        placeholder="Search title or description"
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <div class="status-wrap">
+      <label for="statusFilter" class="form-label">Status</label>
+      <select id="statusFilter" class="form-select" [(ngModel)]="statusFilter">
+        <option value="all">All</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">
+      Reset
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="alert alert-info">Loading tasks...</div>
+
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    {{ error }}
+    <button type="button" class="btn btn-sm btn-outline-danger ms-2" (click)="loadTasks()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && tasks.length === 0 && !error" class="empty-state">
+    <h3>No tasks yet</h3>
+    <p>Start by adding your first task and track progress here.</p>
+    <a routerLink="/create" class="btn btn-primary">Create First Task</a>
+  </div>
+
+  <div *ngIf="!loading && filteredTasks.length === 0 && tasks.length > 0" class="empty-state subtle">
+    <h3>No matching tasks</h3>
+    <p>Try adjusting your search or status filter.</p>
+  </div>
+
+  <div class="task-grid" *ngIf="!loading && filteredTasks.length > 0">
+    <article class="task-card" *ngFor="let task of filteredTasks" [class.completed]="task.isCompleted">
+      <div class="task-head">
+        <span class="task-id">#{{ task.id }}</span>
+        <span class="badge" [class.bg-success]="task.isCompleted" [class.bg-warning]="!task.isCompleted">
+          {{ task.isCompleted ? 'Completed' : 'Pending' }}
+        </span>
+      </div>
+
+      <h3 [class.strike]="task.isCompleted">{{ task.title }}</h3>
+      <p>{{ task.description || 'No description provided.' }}</p>
+      <small>Created: {{ task.createdAt | date:'medium' }}</small>
+
+      <div class="task-actions">
+        <button class="btn btn-sm btn-outline-secondary" (click)="toggleCompleted(task)">
+          {{ task.isCompleted ? 'Mark Pending' : 'Mark Complete' }}
+        </button>
+        <a [routerLink]="['/edit', task.id]" class="btn btn-sm btn-outline-primary">Edit</a>
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteTask(task.id)">Delete</button>
+      </div>
+    </article>
+  </div>
+</section>

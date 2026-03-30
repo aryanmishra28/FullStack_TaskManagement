@@ -1,0 +1,67 @@
+<section class="form-page">
+  <div class="form-header">
+    <div>
+      <p class="caption">Task Editor</p>
+      <h2>{{ isEditMode ? 'Update Existing Task' : 'Create New Task' }}</h2>
+    </div>
+    <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Back to Board</button>
+  </div>
+
+  <div class="form-layout">
+    <aside class="tip-card">
+      <h3>Quick Tips</h3>
+      <p>Write short, action-focused titles and keep descriptions concise for better tracking.</p>
+      <ul>
+        <li>Use verbs like build, review, fix.</li>
+        <li>Mark completed items to track progress.</li>
+        <li>Edit anytime from the task board.</li>
+      </ul>
+    </aside>
+
+    <div class="form-card">
+      <div *ngIf="error" class="alert alert-danger" role="alert">{{ error }}</div>
+
+      <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="mb-3">
+          <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            formControlName="title"
+            placeholder="Ex: Review deployment checklist"
+            [class.is-invalid]="titleControl?.invalid && submitted"
+          />
+          <div *ngIf="titleControl?.invalid && submitted" class="invalid-feedback d-block">
+            <div *ngIf="titleControl?.errors?.['required']">Title is required.</div>
+            <div *ngIf="titleControl?.errors?.['maxlength']">Title cannot exceed 100 characters.</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            id="description"
+            formControlName="description"
+            placeholder="Add details, acceptance criteria, or context"
+            rows="5"
+          ></textarea>
+        </div>
+
+        <div class="status-row mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="isCompleted" formControlName="isCompleted" />
+          <label class="form-check-label" for="isCompleted">Mark this task as completed</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            {{ isEditMode ? 'Save Changes' : 'Create Task' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="loading">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

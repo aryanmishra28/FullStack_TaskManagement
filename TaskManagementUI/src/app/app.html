@@ -1,0 +1,21 @@
+﻿<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <p class="eyebrow">Workspace</p>
+        <h1>{{ title }}</h1>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Task navigation">
+        <a routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Task Board
+        </a>
+        <a routerLink="/create" routerLinkActive="active">Create Task</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

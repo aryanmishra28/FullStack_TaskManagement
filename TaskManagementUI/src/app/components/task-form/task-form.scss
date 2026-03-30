@@ -1,0 +1,100 @@
+.form-page {
+  animation: rise 0.45s ease;
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.caption {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.75fr;
+  gap: 1rem;
+}
+
+.tip-card,
+.form-card {
+  background: #fff;
+  border: 1px solid #dbe4ff;
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.tip-card h3 {
+  margin: 0 0 0.55rem;
+}
+
+.tip-card p {
+  color: #334155;
+}
+
+.tip-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #475569;
+}
+
+.form-control:focus,
+.form-check-input:focus,
+.form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.2);
+}
+
+.status-row {
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 0.7rem 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.text-danger {
+  margin-left: 4px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

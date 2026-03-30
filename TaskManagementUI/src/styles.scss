@@ -1,0 +1,74 @@
+/* Bootstrap Import */
+@import 'bootstrap/scss/bootstrap';
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Global Styles */
+:root {
+  --text-main: #0f172a;
+  --text-soft: #475569;
+  --surface: #ffffff;
+  --brand: #2563eb;
+  --brand-strong: #1d4ed8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #eef4ff;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+main {
+  min-height: calc(100vh - 72px);
+}
+
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Bootstrap custom overrides */
+.btn {
+  border-radius: 0.6rem;
+  font-weight: 700;
+
+  &:hover {
+    transition: all 0.2s ease;
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--brand) 0%, var(--brand-strong) 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.table {
+  background-color: var(--surface);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+  border-radius: 0.5rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.container-fluid,
+.container {
+  max-width: 1200px;
+}
+
+.alert {
+  border-radius: 12px;
+}
